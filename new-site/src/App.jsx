@@ -158,7 +158,7 @@ export default function App() {
               <p className="per">for a 60-minute session</p>
             </div>
             <div className="price-copy" data-reveal>
-              <p>Sessions run Monday to Friday, <span className="nowrap">2:30–7:00 PM</span>, online or in person.</p>
+              <p>Sessions run Monday to Friday, <span className="nowrap">2:30–7:30 PM</span>, online or in person.</p>
               <External className="btn" href={CALENDLY}>Schedule a session</External>
               <p className="pay">
                 Pay with <External href={VENMO}>Venmo</External>. Please check the amount and recipient before you send.
