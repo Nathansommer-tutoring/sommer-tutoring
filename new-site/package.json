@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "release": "npm run build && node scripts/release.js"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^6.0.2",
