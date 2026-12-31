@@ -23,6 +23,14 @@ const steps = [
 
 const towns = ['Fowlerville', 'Webberville', 'Williamston', 'Okemos', 'Stockbridge', 'Howell', 'Brighton'];
 
+const LogoMark = () => (
+  <svg viewBox="16 16 70 70" aria-hidden="true" fill="none" strokeLinecap="round">
+    <path d="M20 76H82M26 20V82" stroke="#6fa889" strokeWidth="4" />
+    <path d="M34 26Q56 106 78 26" stroke="#c3ea78" strokeWidth="8.5" />
+    <circle cx="67" cy="56" r="6" fill="#0f3d2e" stroke="#fff" strokeWidth="4" />
+  </svg>
+);
+
 const External = props => <a target="_blank" rel="noopener noreferrer" {...props} />;
 
 export default function App() {
@@ -60,7 +68,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav">
         <div className="wrap nav-inner">
-          <a className="brand" href="#top">Sommer Tutoring</a>
+          <a className="brand" href="#top"><LogoMark />Sommer Tutoring</a>
           <nav aria-label="Main">
             <a href="#math">Math</a>
             <a href="#how">How it works</a>
@@ -181,7 +189,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="wrap footer-inner">
-          <a className="brand" href="#top">Sommer Tutoring</a>
+          <a className="brand" href="#top"><LogoMark />Sommer Tutoring</a>
           <nav aria-label="Footer">
             <a href="#math">Math</a>
             <a href="#how">How it works</a>
