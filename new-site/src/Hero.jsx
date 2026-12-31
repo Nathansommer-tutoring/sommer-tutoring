@@ -14,9 +14,6 @@ const points = [
   [5, 3]
 ];
 
-// Non-breaking spaces keep “I get it!” together on one line.
-const HEADLINE = 'Make your next “I\u00a0get\u00a0it!” moment.';
-
 export default function Hero() {
   const hero = useRef(null);
   const graph = useRef(null);
@@ -75,7 +72,7 @@ export default function Hero() {
         <div className="hero-copy">
           <SplitText
             tag="h1"
-            text={HEADLINE}
+            text="Get unstuck in math."
             splitType="words"
             textAlign="left"
             trigger="load"

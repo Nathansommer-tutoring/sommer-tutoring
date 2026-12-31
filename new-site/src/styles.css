@@ -48,9 +48,9 @@ a{color:inherit}
 .solve-copy{position:sticky;top:120px;align-self:start}
 .solve-copy p{margin-top:20px;max-width:34em;color:var(--soft)}
 .solution{display:grid;gap:clamp(36px,5vw,60px)}
-.line{position:relative;display:inline-block;padding:2px 12px;margin-left:-12px;font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:600;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line{position:relative;display:inline-block;font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:600;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
 .line span:last-child{position:relative}
-.mark{position:absolute;inset:48% 0 4px;background:var(--lime);border-radius:4px;transform-origin:0 50%}
+.mark{position:absolute;inset:.08em -.16em .04em;background:var(--lime);border-radius:4px;transform-origin:0 50%}
 .why{display:block;margin-top:6px;color:var(--soft)}
 
 .levels{background:var(--mint);padding-block:clamp(64px,8vw,110px)}

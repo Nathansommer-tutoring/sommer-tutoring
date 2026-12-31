@@ -45,7 +45,7 @@ export default function App() {
           gsap.from(el, {
             scaleX: 0,
             ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 80%', end: 'top 52%', scrub: 0.4 }
+            scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 66%', scrub: 0.4 }
           });
         });
       });
