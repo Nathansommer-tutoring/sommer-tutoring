@@ -72,6 +72,11 @@ a{color:inherit}
 .steps li{border-top:3px solid var(--green);padding-top:20px}
 .steps p{margin-top:10px;color:var(--soft)}
 
+.where{padding-bottom:clamp(64px,8vw,110px)}
+.where-inner{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,6vw,90px);align-items:center}
+.where p{margin-top:16px;max-width:32em;color:var(--soft)}
+.towns{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:650;letter-spacing:-.02em;line-height:1.35;color:var(--green)}
+
 .price{background:var(--deep);color:#fff;padding-block:clamp(64px,8vw,110px)}
 .price-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
 .amount{font-size:clamp(6rem,17vw,12rem);line-height:.9;letter-spacing:-.05em;color:var(--lime)}
@@ -95,7 +100,7 @@ a{color:inherit}
 
 @media(max-width:820px){
   .nav nav{display:none}
-  .hero-inner,.solve-inner,.price-inner,.contact-inner{grid-template-columns:minmax(0,1fr)}
+  .hero-inner,.solve-inner,.price-inner,.where-inner,.contact-inner{grid-template-columns:minmax(0,1fr)}
   .hero-inner{padding-block:44px 32px;gap:28px}
   .graph-slot{min-height:300px}
   .solve-copy{position:static}

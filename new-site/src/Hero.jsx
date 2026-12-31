@@ -80,7 +80,7 @@ export default function Hero() {
             duration={0.8}
           />
           <p className="lead">
-            One-on-one math tutoring for middle school and high school students, online or in person.
+            One-on-one math tutoring for middle school and high school students, online or in person around Fowlerville, Michigan.
           </p>
           <div className="actions">
             <a className="btn" href={CALENDLY} target="_blank" rel="noopener noreferrer">

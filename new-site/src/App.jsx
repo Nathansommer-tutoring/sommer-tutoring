@@ -21,6 +21,8 @@ const steps = [
   ['Work through it together', 'We meet one-on-one, online or in person, and go at your pace.']
 ];
 
+const towns = ['Fowlerville', 'Webberville', 'Williamston', 'Okemos', 'Stockbridge', 'Howell', 'Brighton'];
+
 const External = props => <a target="_blank" rel="noopener noreferrer" {...props} />;
 
 export default function App() {
@@ -132,6 +134,20 @@ export default function App() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="where" id="where">
+          <div className="wrap where-inner" data-reveal>
+            <div>
+              <h2>Online, or in person near Fowlerville</h2>
+              <p>I meet students in these towns, and online from anywhere.</p>
+            </div>
+            <ul className="towns" aria-label="Towns for in-person sessions">
+              {towns.map(town => (
+                <li key={town}>{town}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
