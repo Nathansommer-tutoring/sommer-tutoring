@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Hero from './Hero.jsx';
 import useSmoothScroll from './useSmoothScroll.js';
-import { CALENDLY, VENMO } from './links.js';
+import { CALENDLY, EMAIL, VENMO } from './links.js';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -63,6 +63,7 @@ export default function App() {
             <a href="#math">Math</a>
             <a href="#how">How it works</a>
             <a href="#price">Price</a>
+            <a href="#contact">Contact</a>
           </nav>
           <External className="btn btn-small" href={CALENDLY}>Book</External>
         </div>
@@ -93,10 +94,14 @@ export default function App() {
 
         <section className="levels" id="math">
           <div className="wrap">
-            <h2 data-reveal>Math help for where you are now</h2>
+            <h2 data-reveal>6th grade math through Algebra 2</h2>
+            <p className="specialty" data-reveal>
+              I specialize in 8th grade math through Algebra 2, and I also tutor 6th and 7th grade math.
+            </p>
             <div className="level-grid">
               <article className="level" data-reveal>
                 <h3>Middle school math</h3>
+                <p className="courses">6th, 7th and 8th grade math</p>
                 <p>Build a solid foundation and keep up with class.</p>
                 <svg viewBox="0 0 240 90" aria-hidden="true">
                   <path d="M10 60H230M20 52v16M60 52v16M100 52v16M140 52v16M180 52v16M220 52v16" />
@@ -105,10 +110,11 @@ export default function App() {
               </article>
               <article className="level dark" data-reveal>
                 <h3>High school math</h3>
+                <p className="courses">Algebra 1, Geometry and Algebra 2</p>
                 <p>Work through tougher material and prepare for tests.</p>
                 <svg viewBox="0 0 240 90" aria-hidden="true">
-                  <path d="M10 45H230M20 6V84" />
-                  <path className="hop" d="M20 45C40 0 53 0 70 45S103 90 120 45S153 0 170 45S203 90 220 45" />
+                  <path d="M10 74H230M40 6V84M52 82L212 18" />
+                  <path className="hop" d="M60 8Q120 124 180 8" />
                 </svg>
               </article>
             </div>
@@ -145,6 +151,16 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <section className="contact" id="contact">
+          <div className="wrap contact-inner" data-reveal>
+            <div>
+              <h2>Have a question first?</h2>
+              <p>Email me what you or your student is working on, and we can figure out if it’s a good fit.</p>
+            </div>
+            <a className="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+        </section>
       </main>
 
       <footer className="footer">
@@ -154,6 +170,7 @@ export default function App() {
             <a href="#math">Math</a>
             <a href="#how">How it works</a>
             <a href="#price">Price</a>
+            <a href="#contact">Contact</a>
             <External href={CALENDLY}>Book</External>
             <External href={VENMO}>Venmo</External>
           </nav>
