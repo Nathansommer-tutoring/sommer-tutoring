@@ -90,7 +90,7 @@ export default function Hero() {
               See how it works
             </a>
           </div>
-          <p className="facts">$25 for 60 minutes. Monday to Friday, <span className="nowrap">2:30–7:00 PM.</span></p>
+          <p className="facts">$25 for 60 minutes. Monday to Friday, <span className="nowrap">2:30–8:00 PM.</span></p>
         </div>
         <div className="graph-slot">
           <svg
