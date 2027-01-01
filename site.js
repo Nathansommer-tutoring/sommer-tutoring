@@ -2,8 +2,8 @@
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // Links shared from the old one-page site
-const old={'#math':'/math','#try':'/math#try','#about':'/about','#how':'/how','#price':'/price','#policies':'/price#policies','#contact':'/contact'}[location.hash];
-if(old&&$('g'))location.replace(old);
+const old={'#math':'/math','#try':'/math#try','#about':'/about','#how':'/how','#price':'/price','#policies':'/good-to-know','#contact':'/contact'}[location.hash];
+if(old&&($('g')||location.hash==='#policies'))location.replace(old);
 
 const menu=$('menu');menu.querySelector('nav').addEventListener('click',()=>menu.open=false);addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))menu.open=false});
 
