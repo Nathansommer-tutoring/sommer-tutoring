@@ -5,7 +5,7 @@ The site is seven pages that share one stylesheet and one script. There is no bu
 
 - `index.html` (home), `math.html`, `about.html`, `how.html`, `price.html`, `good-to-know.html` and `contact.html`: the pages. Their addresses have no ending, like sommer-tutoring.com/price
 - `site.css` and `site.js`: the styles and scripts for every page. After changing one, raise its `?v=` number in every page so visitors get the new copy
-- The top menu and footer are repeated in every page, so change them in all of them, including `404.html`
+- The top menu is repeated in every page, so change it in all of them, including `404.html`
 - `404.html`: shown when a link is wrong
 - `sitemap.xml` and `robots.txt`: help Google find the pages
 - `favicon.svg` and `apple-touch-icon.png`: the browser tab and home screen icons
