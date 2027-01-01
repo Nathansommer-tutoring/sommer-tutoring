@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;border-radius:99px;background:var(--ink);color:var(--white);font-weight:700;font-size:18px;text-decoration:none;transition:border-radius .35s var(--ease),background .2s}
 .btn:hover{border-radius:12px;background:var(--hover)}.btn:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dark :focus-visible{outline-color:var(--pop)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[tabindex='-1']:focus{outline:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -58,6 +58,7 @@ h1{font-size:min(8.1vw,142px);line-height:.92;font-weight:850;letter-spacing:-.0
 #g{display:block;width:100%;height:clamp(290px,46vh,430px)}
 #g .grid{stroke:var(--grid);stroke-width:1}#g .ax{stroke:var(--axis);stroke-width:2}#g .cv{fill:none;stroke:var(--pop);stroke-width:7;stroke-linecap:round}
 #g .cv{stroke-linejoin:round}
+#hold{position:absolute;right:18px;bottom:18px;min-height:44px;padding:6px 18px;border-radius:99px;background:var(--ink);border:2px solid var(--axis);color:#fff;font-weight:700;font-size:16px}#hold:hover{background:var(--hover)}#hold[hidden]{display:none}
 #eq.in,#say.in{animation:drop .5s var(--ease)}
 @media(max-width:820px){h1 br{display:inline}h1{font-size:14vw;line-height:.88}.play{grid-template-columns:1fr}.intro{padding-bottom:8px}.plot{margin-inline:calc(-1*clamp(18px,3.5vw,48px));border-radius:28px 28px 0 0}.plot header{padding:20px 18px 0}#g{height:300px}}
 </style>
@@ -71,7 +72,7 @@ h1{font-size:min(8.1vw,142px);line-height:.92;font-weight:850;letter-spacing:-.0
 <div class="play"><div class="intro"><p class="big">I’m Nathan. I tutor middle school and high school students one-on-one, online or in person around Fowlerville, Michigan.</p>
 <a class="btn" href="https://calendly.com/nathanns3000" target="_blank" rel="noopener noreferrer">Schedule a session</a>
 <small>$25 for 60 minutes.<br>Monday to Friday, 2:30–7:30 PM.</small></div>
-<div class="plot dark"><header><p id="eq"></p><p id="say"></p></header><svg id="g" role="img" aria-label="A graph that keeps changing shape: lines, parabolas, square roots, logarithms, waves and more, each with its equation"></svg></div></div></div></section>
+<div class="plot dark"><header><p id="eq"></p><p id="say"></p></header><svg id="g" role="img" aria-label="A graph that keeps changing shape: lines, parabolas, square roots, logarithms, waves and more, each with its equation"></svg><button id="hold" hidden>Pause graph</button></div></div></div></section>
 
 <style>
 .solve .w{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(32px,6vw,100px);align-items:start}.solve h2+p{margin-top:24px;color:var(--soft)}
@@ -88,7 +89,7 @@ h1{font-size:min(8.1vw,142px);line-height:.92;font-weight:850;letter-spacing:-.0
 @media(max-width:820px){.solve .w{grid-template-columns:1fr}.board{min-height:480px;border-radius:28px}}
 </style>
 <section class="sec solve" id="try"><div class="w"><div><h2>One step at a time, until it makes sense.</h2><p class="big">Getting stuck usually comes down to one step. Try this one. A wrong turn is fine: you’ll get a nudge, the way you would in a session.</p></div>
-<div class="board"><ol id="lines"><li>2(x − 3) = 10</li></ol><p id="ask" aria-live="polite">What would you do first?</p><div id="opts"></div></div></div></section>
+<div class="board"><ol id="lines" aria-live="polite"><li>2(x − 3) = 10</li></ol><p id="ask" aria-live="polite">What would you do first?</p><div id="opts"></div></div></div></section>
 
 <style>
 .math{background:var(--pop)}.math h2+p{margin-top:22px}
@@ -133,15 +134,20 @@ h1{font-size:min(8.1vw,142px);line-height:.92;font-weight:850;letter-spacing:-.0
 .price{background:var(--hero);overflow:hidden}.price .w{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:end}
 .amt{font-size:clamp(170px,29vw,420px);line-height:.74;font-weight:850;letter-spacing:-.06em;font-stretch:var(--pw,100%);margin:0 0 0 -.03em;white-space:nowrap}
 .price .btn{margin-block:24px}.price small{display:block;font-size:16px;line-height:1.5}
+.know{background:var(--extra)}.know .two{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,6vw,100px);margin-top:clamp(32px,4vw,56px)}.know h3{font-size:clamp(25px,2.7vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:750;margin-bottom:16px}.know .two p{max-width:34em}.know .two p+p{margin-top:14px}
 .ask .w{display:grid;gap:26px}.mail{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
 .mail a{font-size:clamp(22px,5.2vw,72px);font-weight:750;font-stretch:80%;letter-spacing:-.035em;line-height:1.1;text-decoration-thickness:.06em;text-underline-offset:.14em;transition:font-stretch .45s var(--ease)}.mail a:hover{font-stretch:92%}
 .mail button{min-height:48px;padding:8px 22px;border-radius:99px;background:var(--hero);font-weight:700}
 footer{background:var(--ink);color:#fff;padding-block:44px}footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}footer a:not(.logo){padding-block:12px;text-underline-offset:5px}footer .logo svg{border-radius:0}
-@media(max-width:820px){.me .w,.price .w{grid-template-columns:1fr}.amt{font-size:46vw}}
+@media(max-width:820px){.know .two{grid-template-columns:1fr}.me .w,.price .w{grid-template-columns:1fr}.amt{font-size:46vw}}
 </style>
 <section class="sec me dark" id="about"><div class="w"><h2>Who you’ll be working with</h2><div><p class="big">I’m Nathan, a high school student taking pre-calculus. I tutor math one-on-one, and I love seeing students succeed.</p><p class="big">Bring your homework, your notes, or the topic that isn’t clicking, and we’ll work through it together at your pace.</p></div></div></section>
-<section class="sec price" id="price"><div class="w"><p class="amt">$25</p><div><p class="big"><strong>For a 60-minute session,</strong> online or in person. Sessions run Monday to Friday, 2:30–7:30 PM.</p><a class="btn" href="https://calendly.com/nathanns3000" target="_blank" rel="noopener noreferrer">Schedule a session</a><small>Pay with <a href="https://venmo.com/u/Natedawg_47" target="_blank" rel="noopener noreferrer">Venmo</a>. Please check the amount and recipient before you send. Payment happens in Venmo, not on this website.</small></div></div></section>
-<section class="sec ask" id="contact"><div class="w"><h2>Have a question first?</h2><p class="big">Email me what you or your student is working on, and we can figure out if it’s a good fit.</p><div class="mail"><a href="mailto:sommer.tutoring@gmail.com">sommer.tutoring@gmail.com</a><button id="copy">Copy email</button></div></div></section>
+<section class="sec price" id="price"><div class="w"><p class="amt">$25</p><div><p class="big"><strong>For a 60-minute session,</strong> online or in person. Sessions run Monday to Friday, 2:30–7:30 PM.</p><a class="btn" href="https://calendly.com/nathanns3000" target="_blank" rel="noopener noreferrer">Schedule a session</a><small>Pay with <a href="https://venmo.com/u/Natedawg_47" target="_blank" rel="noopener noreferrer">Venmo</a>. Please check the amount and recipient before you send. Payment happens in Venmo, not on this website.</small><small style="margin-top:12px">Can’t make it? <a href="#policies">See how cancellations work</a>.</small></div></div></section>
+<section class="sec know" id="policies"><div class="w"><h2>Good to know</h2><div class="two">
+<div><h3>Cancellations</h3><p>You can cancel any time at no charge, even at the last minute.</p><p>If you miss an in-person session without canceling, there’s a $10 fee. There’s no fee for missing an online session.</p></div>
+<div><h3>Privacy</h3><p>When you book or email me, I get your name, your email address and whatever you tell me about the math. I use it to schedule and plan your sessions.</p><p>Booking runs on Calendly, payment on Venmo and email on Gmail. Those companies handle your details under their own privacy policies.</p><p>I don’t use cookies or visitor tracking on this website. It’s hosted by GitHub and loads fonts and animations from Google, Cloudflare and jsDelivr, so those companies can see your IP address when the page loads.</p><p>If you want me to delete something you sent me, <a href="mailto:sommer.tutoring@gmail.com">email me</a>.</p></div>
+</div></div></section>
+<section class="sec ask" id="contact"><div class="w"><h2>Have a question first?</h2><p class="big">Email me what you or your student is working on, and we can figure out if it’s a good fit.</p><div class="mail"><a href="mailto:sommer.tutoring@gmail.com">sommer.tutoring@gmail.com</a><button id="copy">Copy email</button><span class="sr" id="copied" role="status"></span></div></div></section>
 <style>
 .ask{padding-bottom:clamp(72px,8vw,120px)}.toy{background:var(--pop);overflow:hidden;padding-block:clamp(56px,8vw,110px) clamp(26px,4vw,54px)}.toy p{margin-bottom:clamp(40px,8vw,110px);font-weight:700}
 #word{display:flex;justify-content:space-between;font-size:min(20.5vw,300px);line-height:.78;font-weight:850;letter-spacing:0;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer}
@@ -149,7 +155,7 @@ footer{background:var(--ink);color:#fff;padding-block:44px}footer .w{display:fle
 </style>
 <section class="toy"><div class="w"><p class="big">No math here. Just poke the letters.</p><div id="word" role="img" aria-label="unstuck"></div></div></section>
 </main>
-<footer class="dark"><div class="w"><a class="logo" href="#top"><svg viewBox="16 16 70 70" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M20 76H82M26 20V82" stroke="var(--axis)" stroke-width="4"/><path d="M34 26Q56 106 78 26" stroke="var(--pop)" stroke-width="8.5"/><circle cx="67" cy="56" r="6" fill="var(--ink)" stroke="#fff" stroke-width="4"/></svg>Sommer Tutoring</a><a href="#math">Math</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#contact">Contact</a><a href="https://calendly.com/nathanns3000" target="_blank" rel="noopener noreferrer">Book</a></div></footer>
+<footer class="dark"><div class="w"><a class="logo" href="#top"><svg viewBox="16 16 70 70" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M20 76H82M26 20V82" stroke="var(--axis)" stroke-width="4"/><path d="M34 26Q56 106 78 26" stroke="var(--pop)" stroke-width="8.5"/><circle cx="67" cy="56" r="6" fill="var(--ink)" stroke="#fff" stroke-width="4"/></svg>Sommer Tutoring</a><a href="#math">Math</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#contact">Contact</a><a href="#policies">Cancellations and privacy</a><a href="https://calendly.com/nathanns3000" target="_blank" rel="noopener noreferrer">Book</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
@@ -187,11 +193,13 @@ function trace([,,f,first]){
 function draw(p){cv.setAttribute('d',p.map(([x,y],i)=>(i?'L':'M')+(ox+x*U).toFixed(1)+' '+(oy-y*U).toFixed(1)).join(''));}
 function label(){const [n,e]=F[now];for(const [id,t] of[['eq',e],['say',n]]){const x=$(id);x.textContent=t;x.classList.remove('in');void x.offsetWidth;x.classList.add('in')}}
 const HOLD=2100,MORPH=1100;let shown=shapes[0];
+let held=false,frame=0;
 function play(t){
+  if(held)return;
   if(!start)start=t;const e=t-start;
   if(from){const k=Math.min(1,e/MORPH),z=k<.5?4*k**3:1-(-2*k+2)**3/2,to=shapes[now];shown=from.map((p,i)=>[p[0]+(to[i][0]-p[0])*z,p[1]+(to[i][1]-p[1])*z]);if(k===1){from=null;start=t}}
   else{shown=shapes[now];if(e>HOLD){from=shown;now=(now+1)%F.length;start=t;label()}}
-  draw(shown);if(seen)requestAnimationFrame(play)}
+  draw(shown);if(seen)frame=requestAnimationFrame(play)}
 // Size the headline so it still fits at its widest.
 const fit=()=>{const wd=h1.style.getPropertyValue('--wd');h1.style.transition='none';h1.style.fontSize='100px';h1.style.setProperty('--wd','125%');
   const m=document.createRange();m.selectNodeContents(h1);const need=m.getBoundingClientRect().width;h1.style.fontSize=Math.min(170,100*h1.clientWidth/need*.99)+'px';
@@ -201,7 +209,8 @@ const size=new ResizeObserver(()=>{W=svg.clientWidth;H=svg.clientHeight;U=Math.m
   let d='';for(let x=ox%U;x<=W;x+=U)d+=`M${x} 0V${H}`;for(let y=oy%U;y<=H;y+=U)d+=`M0 ${y}H${W}`;
   grid.setAttribute('d',d);ax.setAttribute('d',`M0 ${oy}H${W}M${ox} 0V${H}`);shapes=F.map(trace);from=null;draw(shapes[now])});size.observe(svg);
 label();
-if(!calm){const eye=new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was){start=0;from=null;requestAnimationFrame(play)}});seen=false;eye.observe(svg)}
+if(!calm){const eye=new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was&&!held){start=0;from=null;frame=requestAnimationFrame(play)}});seen=false;eye.observe(svg);
+  $('hold').hidden=false;$('hold').onclick=()=>{held=!held;cancelAnimationFrame(frame);start=0;from=null;draw(shapes[now]);$('hold').textContent=held?'Play graph':'Pause graph';if(!held&&seen)frame=requestAnimationFrame(play)}}
 
 // Step-by-step problem
 const S=[
@@ -230,7 +239,7 @@ let sel=2;
 function show(i,focus){sel=i;[...$('tabs').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(focus)$('tabs').children[i].focus({preventScroll:true});
   const [n,q,a,w,s]=C[i];$('card').setAttribute('aria-labelledby','t'+i);$('card').innerHTML=`<h3>${q}</h3><svg viewBox="0 -20 396 230" aria-hidden="true"><g class="in">${s}</g></svg><div id="ans"><button class="btn" id="rev">Show the answer</button></div>`;
   $('card').querySelectorAll('.in>*').forEach((e,j)=>e.style.animationDelay=j*35+'ms');
-  $('rev').onclick=()=>{$('ans').innerHTML=`<strong>${a}</strong><span>${w}</span>`}}
+  $('rev').onclick=()=>{$('ans').innerHTML=`<strong tabindex="-1">${a}</strong><span>${w}</span>`;$('ans').firstChild.focus({preventScroll:true})}}
 C.forEach((c,i)=>{const b=document.createElement('button');b.id='t'+i;b.role='tab';b.setAttribute('role','tab');b.setAttribute('aria-controls','card');b.textContent=c[0];b.onclick=()=>show(i);$('tabs').append(b)});
 $('tabs').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show((sel+d+C.length)%C.length,true)}});
 show(sel);
@@ -248,12 +257,15 @@ const poke=(i,f)=>{if(calm||!L[i])return;L[i].v+=f;if(!sp)sp=requestAnimationFra
 const at2=e=>L.findIndex(l=>l.e===e.target.closest?.('#word span'));let on=-1;
 $('word').addEventListener('pointermove',e=>{const i=at2(e);if(i!==on){on=i;poke(i,.13)}});$('word').addEventListener('pointerleave',()=>on=-1);$('word').addEventListener('pointerdown',e=>poke(at2(e),-.24));
 
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('sommer.tutoring@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address to copy it'}setTimeout(()=>$('copy').textContent='Copy email',2200)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('sommer.tutoring@gmail.com');$('copy').textContent=$('copied').textContent='Copied'}catch{$('copy').textContent='Select the address to copy it'}setTimeout(()=>{$('copy').textContent='Copy email';$('copied').textContent=''},2200)};
 
 // Scroll transitions. The page works without these libraries.
 if(!calm&&window.gsap&&window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis){const l=new Lenis({anchors:{offset:-72}});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  if(window.Lenis){const l=new Lenis();l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    // Menu links: measure from the real scroll position, so a click mid-scroll still lands on the section.
+    document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]'),t=a&&$(a.hash.slice(1));if(!t||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);t.tabIndex=-1;t.focus({preventScroll:true});l.scrollTo(scrollY,{immediate:true});l.scrollTo(Math.max(0,scrollY+t.getBoundingClientRect().top-72))})}
   const li=gsap.utils.toArray('.stack li');
   li.slice(0,-1).forEach((e,i)=>gsap.to(e,{scale:.9,ease:'none',scrollTrigger:{trigger:li[i+1],start:'top 85%',end:'top 100px',scrub:true}}));
   gsap.fromTo('.amt',{'--pw':'62%'},{'--pw':'100%',ease:'none',scrollTrigger:{trigger:'.price',start:'top 85%',end:'center 55%',scrub:.5}});
